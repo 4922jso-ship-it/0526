@@ -25,7 +25,6 @@ export default function UploadPage() {
     }
     loadSession();
   }, []);
-
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setLoading(true);
@@ -59,24 +58,22 @@ export default function UploadPage() {
   return (
     <main>
       <div className="container">
-        <header className="header">
-          <div>
-            <h1 className="title">과제 업로드</h1>
-            <p className="subtitle">학교에 로그인한 학생만 과제를 등록할 수 있습니다.</p>
-            {session && userEmail ? <p className="small-text">로그인 사용자: {userEmail}</p> : null}
-          </div>
-          <div className="button-group">
-            <Link href="/" className="secondary-button">
-              홈으로 돌아가기
-            </Link>
-            <Link href="/login" className="secondary-button">
-              로그인 상태 확인
-            </Link>
+        <header style={{ marginBottom: '1rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div>
+              <h2 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>과제 업로드</h2>
+              <p style={{ margin: 0, color: 'var(--muted-text)' }}>학교에 로그인한 학생만 과제를 등록할 수 있습니다.</p>
+            </div>
+            <div>
+              <Link href="/" className="btn">
+                홈으로
+              </Link>
+            </div>
           </div>
         </header>
 
         {session ? (
-          <section className="form-card">
+          <section className="auth-card">
             <form onSubmit={handleSubmit} className="form-group">
               <div className="form-group">
                 <label htmlFor="title">제목</label>
@@ -108,14 +105,19 @@ export default function UploadPage() {
                   required
                 />
               </div>
-              <button type="submit" className="button" disabled={loading}>
-                {loading ? '등록 중...' : '과제 등록'}
-              </button>
+              <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <button type="submit" className="btn primary" disabled={loading}>
+                  {loading ? '등록 중...' : '과제 등록'}
+                </button>
+                <Link href="/login" className="btn">
+                  로그인 상태 확인
+                </Link>
+              </div>
             </form>
-            {message ? <p className="alert">{message}</p> : null}
+            {message ? <p style={{ marginTop: '1rem', color: 'var(--muted-text)' }}>{message}</p> : null}
           </section>
         ) : (
-          <section className="alert">
+          <section className="auth-card">
             로그인이 필요합니다. <Link href="/login">로그인 페이지</Link>로 이동하세요.
           </section>
         )}

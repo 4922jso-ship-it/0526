@@ -38,20 +38,16 @@ export default function LoginPage() {
 
   return (
     <main>
-      <div className="container">
-        <header className="header">
-          <div>
-            <h1 className="title">학생 로그인</h1>
-            <p className="subtitle">학교 도메인 기반 로그인을 구성하면 학생만 업로드할 수 있도록 제한할 수 있습니다.</p>
+      <div className="auth-wrap">
+        <div className="auth-card">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
+            <div style={{ width: 40, height: 40, borderRadius: 8, background: 'linear-gradient(135deg,var(--primary),var(--indigo))', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', fontWeight: 700 }}>C</div>
+            <div>
+              <h2>학생 로그인</h2>
+              <p>학교 도메인({allowedDomain}) 이메일로 로그인하세요.</p>
+            </div>
           </div>
-          <div className="button-group">
-            <Link href="/" className="secondary-button">
-              홈으로 돌아가기
-            </Link>
-          </div>
-        </header>
 
-        <section className="form-card">
           <form onSubmit={handleLogin} className="form-group">
             <div className="form-group">
               <label htmlFor="email">학교 이메일</label>
@@ -60,17 +56,22 @@ export default function LoginPage() {
                 type="email"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="student@school.edu"
+                placeholder={`student${allowedDomain}`}
                 required
               />
             </div>
-            <button type="submit" className="button" disabled={loading}>
-              {loading ? '전송 중...' : '로그인 링크 발송'}
-            </button>
+            <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+              <button type="submit" className="btn primary" disabled={loading}>
+                {loading ? '전송 중...' : '로그인 링크 발송'}
+              </button>
+              <Link href="/" className="btn">
+                홈으로
+              </Link>
+            </div>
           </form>
 
-          {message ? <p className="alert">{message}</p> : null}
-        </section>
+          {message ? <p style={{ marginTop: '1rem', color: 'var(--muted-text)' }}>{message}</p> : null}
+        </div>
       </div>
     </main>
   );
