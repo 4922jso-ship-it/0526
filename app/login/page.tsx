@@ -8,7 +8,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const allowedDomain = '@school.edu';
+  const allowedDomain = '@o.cnu.ac.kr';
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();

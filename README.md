@@ -57,7 +57,7 @@ git push -u origin main
 4. `npm run dev`
 
 ## 학교 도메인 로그인
-- `app/login/page.tsx`에서 `@school.edu` 도메인을 허용하도록 검증합니다.
+- `app/login/page.tsx`에서 `@o.cnu.ac.kr` 도메인을 허용하도록 검증합니다.
 - 실제 학교 도메인에 맞게 `allowedDomain` 값을 수정하세요.
 
 ## Supabase 테이블 스키마 예시
