@@ -1,0 +1,4 @@
+@echo off
+set NEXT_PUBLIC_SUPABASE_URL=https://pbljkwdgkbjimxrudoay.supabase.co
+set NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBibGprd2Rna2JqaW14cnVkb2F5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk3Njk5NjUsImV4cCI6MjA5NTM0NTk2NX0.hi4SnFyigcB9zpb_oAa0RMGRbONRVEiW3LyRpBShzhs
+"C:\Program Files\nodejs\node.exe" "%~dp0validateSupabase.js"
